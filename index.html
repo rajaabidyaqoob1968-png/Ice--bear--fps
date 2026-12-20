@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>ICE BEAR FPS LAB</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080d18;color:#f5f8ff;font-family:system-ui,Arial;padding:22px}
+main{max-width:680px;margin:auto}h1{color:#75e6da;font-size:28px;margin:0}p{color:#a9b7ca;line-height:1.5}
+.card{background:#142238;border:1px solid #2a405e;border-radius:18px;padding:18px;margin:14px 0}
+h2{font-size:14px;color:#75e6da;margin:0 0 12px}.big{font-size:42px;font-weight:900;color:#75e6da}
+input{width:100%;accent-color:#75e6da}button{border:0;border-radius:12px;background:#75e6da;color:#07111d;font-weight:850;padding:13px 16px;margin:5px 4px 5px 0}
+.muted{font-size:12px;color:#a9b7ca}.row{display:flex;justify-content:space-between;gap:12px;align-items:center}
+</style></head>
+<body><main>
+<h1>么 ICE BEAR FPS LAB</h1>
+<p>Free Fire performance guide • Built for smoother gameplay</p>
+<section class="card">
+<h2>FPS GOAL PLANNER</h2>
+<div class="row"><span>Current FPS (enter manually)</span><strong id="current">30 FPS</strong></div>
+<input id="fps" type="range" min="15" max="120" value="30" oninput="document.getElementById('current').textContent=this.value+' FPS'">
+<p class="muted">This is your manually entered estimate, not a live game measurement.</p>
+<div class="row"><span>Target</span><strong class="big">60</strong></div>
+<p id="gap">Your target is 30 FPS above your current setting.</p>
+</section>
+<section class="card">
+<h2>SMOOTHNESS CHECKLIST</h2>
+<label><input type="checkbox"> Select a graphics preset your phone can run steadily</label><br>
+<label><input type="checkbox"> Close apps you don't need</label><br>
+<label><input type="checkbox"> Keep your phone cool</label><br>
+<label><input type="checkbox"> Use a stable internet connection</label><br>
+<label><input type="checkbox"> Keep storage space available</label>
+</section>
+<section class="card">
+<h2>ANDROID SHORTCUTS</h2>
+<button onclick="openSettings('android.settings.DISPLAY_SETTINGS')">DISPLAY SETTINGS</button>
+<button onclick="openSettings('android.settings.BATTERY_SAVER_SETTINGS')">BATTERY SETTINGS</button>
+<button onclick="openSettings('android.settings.APPLICATION_DETAILS_SETTINGS','package:com.dts.freefireth')">FREE FIRE APP INFO</button>
+<p class="muted">Some browsers block Android settings links. If nothing opens, use your phone's Settings app.</p>
+</section>
+<section class="card">
+<h2>REALITY CHECK</h2>
+<p>A website cannot force Free Fire from 30 FPS to 60 FPS. The game, device hardware, thermal limits and supported refresh rate decide the actual FPS. This page does not modify the game or display fake live FPS.</p>
+</section>
+</main>
+<script>
+function openSettings(action,data){const uri='intent:#Intent;action='+action+(data?';data='+data:'')+';end';location.href=uri}
+</script></body></html>
